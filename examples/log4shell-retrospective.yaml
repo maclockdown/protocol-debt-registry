@@ -1,0 +1,19 @@
+# Retrospective example with hindsight. Real validation requires applying the
+# method blind to live services and measuring coverage, false positives and cost.
+- id: LOG4J-LOOKUP-01
+  assumption: "log message text is data and cannot trigger a remote lookup"
+  boundary: "application log message -> logging library -> JNDI lookup"
+  origin: "any party that controls text that ends up in a log message"
+  interpretation: "the library interprets ${...} sequences in message text as lookups"
+  invoked_authority: "outbound JNDI lookup to a remote service chosen by the input"
+  criterion: contracts
+  status: refuted
+  evidence_level: A
+  ladder_rung: demonstrated
+  oracle: "tracked value from a logged string to the lookup call, reproduced with only attacker-controlled text"
+  owner: "example-maintainer"
+  review_by: "2027-06-30"
+  compensating_control: "disable message lookups; block egress to untrusted JNDI endpoints"
+  sources:
+    - "public advisory and vendor documentation (cite the versions you used)"
+  note: "capability exposed by default; no consumer required it. A registry entry plus an egress test would have flagged the assumption without knowing the payload."

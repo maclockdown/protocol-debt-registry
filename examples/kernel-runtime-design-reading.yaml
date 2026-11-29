@@ -1,0 +1,52 @@
+# Design-reading example. Source: a project's own published threat model, read
+# in documentation only. Nothing here was executed. 0 vulnerabilities claimed.
+- id: AGENT-AUTHORSHIP-01
+  assumption: "what an authoring agent reads cannot change what it writes"
+  boundary: "target telemetry -> agent -> signed protection artifact"
+  origin: "any process that controls strings the agent observes (names, payloads)"
+  interpretation: "telemetry is treated as data by the agent (assumption, not verified)"
+  invoked_authority: "signed kernel-level artifact applied after operator approval"
+  criterion: contracts
+  status: unverified
+  evidence_level: C
+  ladder_rung: reachable
+  owner: "reviewer-name"
+  review_by: "2027-03-31"
+  compensating_control: "operator reviews each generated artifact; telemetry reaches the agent only as structured, sanitized fields"
+  sources:
+    - "the project's published threat model (cite commit)"
+  note: "a prediction to test, not a finding. The project's threat model scopes agent authorship out; this entry records the boundary so someone owns it."
+
+- id: SIGNED-ARTIFACT-RETIRE-01
+  assumption: "a signed artifact can be retired on its own"
+  boundary: "operator signing key -> fleet keyring"
+  origin: "anyone with root who can run the runtime's commands"
+  interpretation: "no version floor or expiry; retirement is by revoking the key"
+  invoked_authority: "loading any artifact the key ever signed"
+  criterion: lifecycles
+  status: unverified
+  evidence_level: B
+  ladder_rung: present
+  owner: "reviewer-name"
+  review_by: "2027-03-31"
+  compensating_control: null
+  sources:
+    - "the project's published threat model (cite commit)"
+  note: "documented by the project itself. The effect of artifact volume is an inference (level B)."
+
+- id: PATCH-SEMANTICS-01
+  assumption: "a hot patch that matches byte for byte is semantically correct"
+  boundary: "mechanical verification -> human review of data-structure changes"
+  origin: "whoever produces the patch (person or agent)"
+  interpretation: "object-code match is read as correctness of the change"
+  invoked_authority: "replacement of code in the running kernel"
+  criterion: contracts
+  status: unverified
+  evidence_level: A
+  ladder_rung: present
+  owner: "reviewer-name"
+  review_by: "2027-03-31"
+  compensating_control: "human review of any change that alters data structures"
+  sources:
+    - "open-source code reading (license GPLv2); no service code read"
+  note: "same shape as AGENT-AUTHORSHIP-01: a mechanical check carries the meaning of the change. Recorded as a pattern, not a flaw."
