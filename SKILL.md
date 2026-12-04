@@ -1,9 +1,15 @@
 ---
 name: protocol-debt-registry
 description: Build and maintain a verifiable registry of trust assumptions between software layers (kernel, patch lineages, applications, AI agents). Use when reviewing a service, repo, threat model or patch pipeline for protocol debt, or when ranking exposure by what an external input can reach instead of by CVSS.
+license: MIT
+metadata:
+  author: Juan Downey
+  version: "0.1.1"
 ---
 
 # Protocol Debt Registry (Método Downey v0)
+
+Invoke it in Claude Code with `/protocol-debt-registry`, or ask your assistant to "record the trust assumptions of this service".
 
 Protocol debt is the gap between the capabilities a component exposes by default and the capabilities its consumers believe they enabled. A CVE collects that debt; a patch pays one instance. This skill helps you write the assumptions down as falsifiable entries, place each one on an evidence ladder, and keep the registry from going stale.
 

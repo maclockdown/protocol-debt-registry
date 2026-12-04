@@ -12,9 +12,29 @@ A skill for AI coding assistants (Claude Code and compatible) that helps a revie
 - Records a **compensating control** while a fix is pending.
 - Treats an entry past its review date as unverified.
 
-## Install
+## Install and invoke
 
-Copy this folder into your skills directory (for Claude Code: `~/.claude/skills/protocol-debt-registry/`). Invoke it from the repository or document set you want to review.
+Copy this folder into your skills directory (for Claude Code: `~/.claude/skills/protocol-debt-registry/`). Invoke it from the repository or document set you want to review:
+
+```
+/protocol-debt-registry
+```
+
+Or ask your assistant in plain words: "record the trust assumptions of this service".
+
+## Compatibility
+
+The skill follows the open Agent Skills format (`SKILL.md` with `name` and `description`). Only Claude Code has been tested. The other rows are compatible by format and **have not been tested**; confirm the path in your tool's current documentation.
+
+| Assistant | Where the folder goes | Status |
+| --- | --- | --- |
+| Claude Code | `~/.claude/skills/` or `.claude/skills/` | Tested |
+| OpenAI Codex CLI | `~/.codex/skills/` or `.codex/skills/` | Untested |
+| GitHub Copilot | `.github/skills/` or `~/.copilot/skills/` | Untested |
+| Gemini CLI | `~/.gemini/skills/` | Untested |
+| Cursor, Windsurf | thin adapters in `adapters/` | Untested |
+
+Adapters are pointers, not copies: they tell the assistant to read `SKILL.md`, so there is one source of truth. See `adapters/README.md`.
 
 To use the validator:
 
@@ -50,7 +70,9 @@ Python 3.10 or newer. The only dependency is PyYAML, pinned in `requirements.txt
 | `scripts/validate_registry.py` | Offline validator |
 | `references/` | Evidence ladder and method |
 | `examples/` | Worked entries |
-| `tests/` | Validator tests |
+| `tests/` | Validator and format tests |
+| `adapters/` | Thin pointers for assistants without native skills |
+| `CHANGELOG.md` | Version history |
 
 ## Spanish field names
 
